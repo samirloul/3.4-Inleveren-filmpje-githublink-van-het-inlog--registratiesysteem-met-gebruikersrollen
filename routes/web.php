@@ -7,6 +7,11 @@ use App\Http\Controllers\MondhygienistController;
 use App\Http\Controllers\AssistentController;
 use App\Http\Controllers\PraktijkmanagementController;
 use App\Http\Controllers\PatientController;
+use App\Http\Controllers\UserManagementController;
+
+Route::middleware(['auth', 'role:praktijkmanagement'])->group(function () {
+    Route::resource('users', UserManagementController::class)->except(['show']);
+});
 
 Route::get('/', function () {
     return view('welcome');
